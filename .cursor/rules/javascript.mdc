@@ -1,0 +1,15 @@
+---
+description: JavaScript implementation rules
+globs:
+  - "src/**/*.js"
+  - "src/**/*.jsx"
+alwaysApply: true
+---
+
+# JavaScript Rules
+
+- Use JSDoc comments for important function signatures and module-level documentation
+- Avoid magic values; use named constants
+- Keep exported functions and objects well-documented
+- Put cross-mode constants and schemas in `src/types/**`
+- Keep pure helpers close to their domain when not globally reused

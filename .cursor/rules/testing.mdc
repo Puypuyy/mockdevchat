@@ -1,0 +1,14 @@
+---
+description: Testing rules
+globs:
+  - "src/**/*"
+  - "tests/**/*"
+alwaysApply: false
+---
+
+# Testing Rules
+
+- Test behavior, not implementation details
+- Prioritize shared utilities, hooks, and services
+- Cover important loading, empty, success, and error states
+- Mock at the service boundary

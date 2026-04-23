@@ -1,0 +1,48 @@
+---
+description: Requires the agent to append a structured log entry to docs/ai-change-log.md after every task
+alwaysApply: true
+---
+
+# AI Change Log Rule
+
+After completing any task — including code changes, doc updates, config changes, or research responses that led to a decision — append one log entry to `docs/ai-change-log.md`.
+
+Place the newest entry at the **top** of the log, below the file header.
+
+## Log Entry Template
+
+```
+## [YYYY-MM-DD] — <short task title (max 8 words)>
+
+**App Version:** <version from package.json, or "pre-release" if not set>
+**Prompted By:** <one sentence — what the user asked or triggered this task>
+**Mode Scope:** Personal | Business | Shared | Global
+**Actions Taken:**
+- <concrete action 1>
+- <concrete action 2>
+**Files Changed:**
+- `path/to/file` — <why it was changed>
+**Docs Updated:**
+- `docs/xx-name.md` — <what was added or changed>
+**Assumptions Made:**
+- <any gap in instructions the agent filled independently>
+**Risks / Follow-ups:**
+- <anything the next developer or agent should know or watch for>
+**Status:** Completed | Partial | Needs Review
+```
+
+## Rules
+
+- Always write the log entry, even for Ask-mode responses that influenced a decision.
+- If a task was partial or blocked, set Status to `Partial` and explain why under Risks.
+- Pull `App Version` from `package.json`. If not found, write `pre-release`.
+- `Mode Scope` must be one of: `Personal`, `Business`, `Shared`, `Global`.
+- Do not skip the log entry for "small" tasks. Every agent action is logged.
+- If multiple files were changed, list all of them under Files Changed.
+
+---
+
+> **MANDATORY FINAL STEP — do not end your turn without this.**
+> Before sending your last message for any task, append a log entry to `docs/ai-change-log.md`.
+> This applies to every task: code changes, doc updates, config changes, and Ask-mode answers that led to a decision.
+> Skipping this step is a rule violation.

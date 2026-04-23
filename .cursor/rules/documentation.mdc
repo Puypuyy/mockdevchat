@@ -1,0 +1,34 @@
+---
+description: Documentation update rules
+globs:
+  - "src/**/*"
+  - "docs/**/*"
+alwaysApply: true
+---
+
+# Documentation Rules
+
+When code changes, update docs in the same task when applicable.
+
+## Mandatory updates
+- new feature -> `docs/03-feature-inventory.md`
+- new shared reusable item -> `docs/06-shared-registry.md`
+- architecture decision -> `docs/05-architecture-decisions.md`
+- route change -> `docs/07-routing-and-navigation.md`
+- data model change -> `docs/08-data-models.md`
+- API change -> `docs/09-api-and-appsync.md`
+- auth/access change -> `docs/11-auth-and-access.md`
+- env change -> `docs/13-environment-rules.md`
+
+## Reusable Item Rule
+
+If you create or modify a reusable:
+- component
+- hook
+- util
+- validator
+- service helper
+- context
+- constant
+
+check whether `docs/06-shared-registry.md` needs an update.

@@ -1,0 +1,62 @@
+# --- Dependencies ---
+node_modules/
+.pnp
+.pnp.js
+
+# --- Build Output ---
+dist/
+build/
+out/
+
+# --- Vite ---
+.vite/
+
+# --- Cache ---
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+
+# --- Coverage ---
+coverage/
+.nyc_output/
+
+# --- Logs ---
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Test Artifacts ---
+test-results/
+playwright-report/
+playwright/.cache/
+
+# --- Environment Files ---
+.env
+.env.local
+.env.*.local
+
+# --- OS / Editor Noise ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*.bak
+
+# --- AWS Amplify Generated ---
+amplify/
+#amplify/backend/
+aws-exports.js
+awsconfiguration.json
+amplifyconfiguration.json
+amplifyconfiguration.dart
+
+# --- Temporary ---
+tmp/
+temp/
+.temp/

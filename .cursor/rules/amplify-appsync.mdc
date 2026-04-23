@@ -1,0 +1,16 @@
+---
+description: AWS Amplify and AppSync boundaries
+globs:
+  - "src/services/**/*"
+  - "src/shared/**/*"
+  - "src/__personal/**/*"
+  - "src/__business/**/*"
+alwaysApply: true
+---
+
+# AWS Integration Rules
+
+- Amplify and AppSync implementation belongs in `src/services/**`
+- UI files must not directly depend on AWS SDK details
+- Prefer service wrappers and typed domain functions
+- Document API and auth changes in the docs

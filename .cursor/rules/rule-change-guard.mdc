@@ -1,0 +1,60 @@
+---
+description: Prevents the agent from silently changing documented rules, standards, or architecture decisions. Always stop and confirm before applying any change to an established standard.
+alwaysApply: true
+---
+
+# Rule Change Guard
+
+Documented standards, architecture decisions, and product rules are locked until explicitly confirmed by the user or a developer with authority to change them.
+
+## What Counts as a Protected Standard
+
+- Any decision recorded in `docs/05-architecture-decisions.md`
+- Any rule in `.cursor/rules/`
+- Any boundary defined in `AGENTS.md`
+- Any MVP scope boundary in `docs/02-mode-definitions.md` or `docs/03-feature-inventory.md`
+- Any routing structure in `docs/07-routing-and-navigation.md`
+- Any auth/access rule in `docs/11-auth-and-access.md`
+
+## Trigger Condition
+
+Stop and ask before proceeding whenever:
+- A user or developer instruction would override, contradict, or expand a protected standard
+- A prompt is phrased implicitly (e.g. "now users can switch between personal and business") without a doc update accompanying it
+- A rule or decision in the docs says "for now" or "current MVP" and the prompt seems to change that
+
+## Required Confirmation Prompt
+
+When triggered, the agent must respond with:
+
+```
+⚠️ Rule Change Detected
+
+The instruction you gave conflicts with or would change a current standard:
+
+- Standard: <name of the rule or decision>
+- Location: <file path where it is documented>
+- Current rule: <quote the existing rule>
+- Proposed change: <describe what would change>
+
+Before I proceed, please confirm:
+1. Should I apply this change?
+2. Should I update the relevant doc to reflect the new standard?
+3. Is this a permanent change or a one-time override?
+
+I will not make the change until you confirm.
+```
+
+## After Confirmation
+
+If the user confirms the change:
+1. Update the relevant doc file to reflect the new standard
+2. Add an ADR entry to `docs/05-architecture-decisions.md` if it is an architecture-level decision
+3. Update the relevant `.cursor/rules/` file if it is a rule-level change
+4. Append a log entry to `docs/ai-change-log.md` recording what changed and why
+
+## Never Do
+
+- Never silently override a documented rule because the prompt implies it
+- Never assume "just do it" means the standard is waived
+- Never skip the confirmation step even for small-seeming rule changes

@@ -1,0 +1,66 @@
+# .cursorindexingignore
+# Controls what Cursor's AI indexer ingests.
+# Keeps the codebase index lean so Claude/Cursor can reason
+# accurately over actual source without noise from generated files.
+
+# --- Dependencies ---
+node_modules/
+
+# --- Build Output ---
+dist/
+build/
+out/
+
+# --- Vite Cache ---
+.vite/
+
+# --- Test Artifacts & Reports ---
+test-results/
+playwright-report/
+playwright/.cache/
+coverage/
+.nyc_output/
+
+# --- Logs ---
+logs/
+*.log
+
+# --- Cache / Temp ---
+.cache/
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+tmp/
+temp/
+.temp/
+
+# --- AWS Amplify Generated ---
+amplify/
+aws-exports.js
+awsconfiguration.json
+amplifyconfiguration.json
+
+# --- Lock Files (large, low AI value) ---
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# --- OS / Editor Noise ---
+.DS_Store
+Thumbs.db
+
+# --- Environment Files ---
+.env
+.env.local
+.env.*.local
+
+# ALWAYS INDEXED (do not add these here):
+# - src/
+# - docs/
+# - tests/
+# - .cursor/rules/
+# - AGENTS.md
+# - README.md
+# - package.json
+# - tsconfig*.json
+# - vite.config.*

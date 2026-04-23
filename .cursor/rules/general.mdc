@@ -1,0 +1,18 @@
+---
+description: Global coding standards for POFChat
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+# Global Rules
+
+- Follow `AGENTS.md` first.
+- Respect mode boundaries at all times.
+- Prefer the simplest maintainable solution.
+- Use functional components only.
+- Prefer named exports unless tooling explicitly requires otherwise.
+- Keep diffs minimal when editing existing files.
+- Check shared reusable code before creating a new abstraction.
+- Update required docs in the same task when the change affects them.
+- Never introduce personal-business cross imports.

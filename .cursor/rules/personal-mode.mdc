@@ -1,0 +1,15 @@
+---
+description: Rules for personal mode files
+globs:
+  - "src/__personal/**/*"
+alwaysApply: true
+---
+
+# Personal Mode Rules
+
+- Personal mode is for one user's communication workspace
+- Current MVP focus is messaging, pinned chats, group chat, and interaction chat
+- Do not add notes, reminders, self-tasks, AI assistant, or other post-MVP concepts unless scope is explicitly updated
+- No org chart, department, admin, approval, or assignment concepts here
+- Keep UI simple and individual-first
+- If a concept becomes organization-aware, it likely belongs in business mode instead

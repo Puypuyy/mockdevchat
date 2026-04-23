@@ -1,0 +1,49 @@
+# .cursorignore
+# Keeps Cursor's context window clean by excluding generated, cached,
+# and binary-heavy folders that add no value to AI-assisted development.
+
+# --- Dependencies ---
+node_modules/
+
+# --- Build Output ---
+dist/
+build/
+out/
+
+# --- Vite Cache ---
+.vite/
+
+# --- Test Artifacts ---
+test-results/
+playwright-report/
+playwright/.cache/
+coverage/
+.nyc_output/
+
+# --- Logs ---
+logs/
+*.log
+
+# --- Cache / Temp ---
+.cache/
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+tmp/
+temp/
+.temp/
+
+# --- AWS Amplify Generated ---
+amplify/
+aws-exports.js
+awsconfiguration.json
+amplifyconfiguration.json
+
+# --- OS / Editor Noise ---
+.DS_Store
+Thumbs.db
+
+# --- Environment Files (keep out of context) ---
+.env
+.env.local
+.env.*.local

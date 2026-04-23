@@ -1,0 +1,37 @@
+---
+description: Component authoring rules
+globs:
+  - "src/**/*.jsx"
+  - "src/**/*.js"
+alwaysApply: true
+---
+
+# Component Rules
+
+## Feature / Module Folderization
+
+- Features live under `components/features/`, not as a sibling of `components/` (e.g. `components/features/single-chat/`).
+- All supporting components, hooks, types, and service calls for that feature live **inside** the feature folder.
+- If a component or hook is shared across more than one feature, move it to `shared/components/`.
+
+## Main Entry Naming
+
+The primary (entry-level) component of a feature must be named:
+
+```
+[PascalCasedFeatureName]Index.js
+```
+
+Examples: `SingleChatIndex.js`, `ChatRoomIndex.js`, `UserProfileIndex.js`
+
+## General Rules
+
+- One component per file when practical
+- File name must match the exported component name
+- Sub-components inside a feature folder use plain descriptive names (no `Index` suffix)
+- Keep components focused on one responsibility
+- Repeated UI patterns should be reviewed for reuse
+- Keep props explicit and readable
+- Do not hardcode values that should be passed in
+- Use MUI patterns consistently
+- Prefer clean composition over giant components

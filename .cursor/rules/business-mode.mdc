@@ -1,0 +1,15 @@
+---
+description: Rules for business mode files
+globs:
+  - "src/__business/**/*"
+alwaysApply: true
+---
+
+# Business Mode Rules
+
+- Business mode is organization-aware and company-scoped
+- One Business workspace belongs to one company only
+- Current MVP focus is team collaboration chat, project threads, announcements, and shared inbox
+- Announcement visibility is broad, but posting is Admin-only
+- Shared inbox operational controls such as assignment and resolve/archive are Business-only
+- Do not add non-approved post-MVP features like SLA, automation, deals, booking, payments, analytics, or advanced admin surfaces unless scope is explicitly updated

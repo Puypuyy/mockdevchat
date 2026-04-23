@@ -1,0 +1,15 @@
+---
+description: Rules for shared reusable code
+globs:
+  - "src/shared/**/*"
+alwaysApply: true
+---
+
+# Shared Code Rules
+
+- Shared code must be mode-agnostic
+- Do not embed personal-only or business-only assumptions
+- APIs should be stable and readable
+- Keep shared code composable and reusable
+- Shared inbox UI/model primitives may live in shared code, but business operational controls remain business-owned
+- Register new reusable shared items in `docs/06-shared-registry.md`

@@ -1,0 +1,15 @@
+---
+description: Figma to Cursor workflow rules
+globs:
+  - "src/**/*"
+alwaysApply: false
+---
+
+# Figma to Code Rules
+
+- Figma is the visual source of truth
+- Inspect the design before generating code
+- Ask for analysis first for non-trivial screens
+- Break large screens into page shell, sections, then reusable components
+- Do not invent unsupported structure or interactions
+- Validate spacing, hierarchy, states, and responsiveness against the design

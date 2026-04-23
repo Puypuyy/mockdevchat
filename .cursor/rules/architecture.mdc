@@ -1,0 +1,22 @@
+---
+description: Architecture boundaries for personal, business, and shared code
+globs:
+  - "src/**/*"
+alwaysApply: true
+---
+
+# Architecture Rules
+
+- `src/__personal/**` must never import from `src/__business/**`
+- `src/__business/**` must never import from `src/__personal/**`
+- Cross-mode reusable code belongs in `src/shared/**`
+- Backend integration belongs in `src/services/**`
+- Pure utilities belong in `src/lib/**`
+- Global types belong in `src/types/**`
+
+# Before Creating New Code
+
+Ask:
+1. which mode owns this?
+2. does a shared version already exist?
+3. should this be registered in `docs/06-shared-registry.md`?

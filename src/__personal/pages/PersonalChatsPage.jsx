@@ -1,13 +1,6 @@
-import { Typography, Box } from '@mui/material';
+import PersonalChatsIndex from '../components/features/personal-chats/PersonalChatsIndex';
 
-/** Chronological chat list for Personal users. */
+/** Personal Chats page — full-height responsive chat layout. */
 export default function PersonalChatsPage() {
-  return (
-    <Box sx={{ p: 4 }}>
-      <Typography variant="h5">Chats</Typography>
-      <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
-        Chat list — coming soon.
-      </Typography>
-    </Box>
-  );
+  return <PersonalChatsIndex />;
 }

@@ -5,6 +5,93 @@ Newest entries appear at the top.
 
 ---
 
+## [2026-04-23] — Personal Chats page: design-to-code (desktop + mobile)
+
+**App Version:** pre-release
+**Prompted By:** User provided three Figma URLs (desktop empty state, desktop with context menu, mobile chat list) and requested a full design-to-code implementation of the Personal Chat page with functional left sidebar, search, tab switching, hover/context menu, plan dropdown, and profile modal.
+**Mode Scope:** Personal (`src/__personal`)
+**Figma References:**
+- `node-id=2231-22055` — Desktop empty state with full sidebar
+- `node-id=262-44737` — Desktop with conversation open and context menu
+- `node-id=2034-21927` — Mobile chat list with bottom nav
+
+**Actions Taken:**
+- Created feature folder `src/__personal/components/features/personal-chats/`
+- Created `data/mockChats.js` — mock chat data (7 users), CURRENT_USER, Figma asset URLs for empty state and logo
+- Created `hooks/usePersonalChats.js` — central state hook managing tabs, search, plan, selection, and chat mutations (mark read/unread, mute, pin, delete)
+- Created `components/ChatListItem.jsx` — single chat row with all Figma states (unread, read, active, pinned, muted, new-connection, hover); shows 3-dot button on hover, unread badge otherwise; context menu on right-click
+- Created `components/ChatContextMenu.jsx` — MUI Menu with 7 actions: Mark as read/unread, Mute/Unmute notifications, Pin/Unpin, Set reminder, View contact, Block user, Delete conversation
+- Created `components/ChatTabBar.jsx` — segmented pill tab bar (Chats / Groups / Shops) matching Figma segmented control
+- Created `components/PersonalSearchBar.jsx` — expandable search input; idle shows placeholder, focused becomes live InputBase with clear button
+- Created `components/PlanDropdown.jsx` — Free/Pro switcher with dropdown menu and active checkmark
+- Created `components/ProfileModal.jsx` — gear icon opens MUI Dialog with avatar, name, status picker, settings shortcuts, sign-out
+- Created `components/EmptyState.jsx` — Figma mailbox illustration + "No chats…yet" copy
+- Created `components/SidebarNav.jsx` — 64px icon-only left nav rail (desktop only) with logo, icon buttons, active chat icon
+- Created `components/ChatSidebar.jsx` — 300px left panel composing profile header, plan dropdown, search bar, tab bar, and scrollable chat list with per-tab empty states
+- Created `components/MobileHeader.jsx` — mobile top bar with logo, title, Free/Pro badge, Personal/Business mode switcher
+- Created `components/MobileBottomNav.jsx` — floating bottom tab bar (Chats, Groups, Apps, You) matching Figma design
+- Created `PersonalChatsIndex.jsx` — root responsive component using `useMediaQuery` to render desktop (icon nav + sidebar + top nav + empty area) or mobile (header + list + bottom nav) layouts
+- Updated `src/__personal/pages/PersonalChatsPage.jsx` — now renders `<PersonalChatsIndex />`
+- Fixed import path `@mui/material/styles/useTheme` → `{ useTheme, useMediaQuery } from '@mui/material'` for Rolldown compatibility
+
+**Files Changed:**
+- `src/__personal/components/features/personal-chats/data/mockChats.js` — new
+- `src/__personal/components/features/personal-chats/hooks/usePersonalChats.js` — new
+- `src/__personal/components/features/personal-chats/components/ChatListItem.jsx` — new
+- `src/__personal/components/features/personal-chats/components/ChatContextMenu.jsx` — new
+- `src/__personal/components/features/personal-chats/components/ChatTabBar.jsx` — new
+- `src/__personal/components/features/personal-chats/components/PersonalSearchBar.jsx` — new
+- `src/__personal/components/features/personal-chats/components/PlanDropdown.jsx` — new
+- `src/__personal/components/features/personal-chats/components/ProfileModal.jsx` — new
+- `src/__personal/components/features/personal-chats/components/EmptyState.jsx` — new
+- `src/__personal/components/features/personal-chats/components/SidebarNav.jsx` — new
+- `src/__personal/components/features/personal-chats/components/ChatSidebar.jsx` — new
+- `src/__personal/components/features/personal-chats/components/MobileHeader.jsx` — new
+- `src/__personal/components/features/personal-chats/components/MobileBottomNav.jsx` — new
+- `src/__personal/components/features/personal-chats/PersonalChatsIndex.jsx` — new
+- `src/__personal/pages/PersonalChatsPage.jsx` — updated
+- `docs/ai-change-log.md` — this entry
+
+**Assumptions Made:**
+- Avatar images use Figma MCP asset URLs (valid ~7 days); to be replaced with real user photos from API
+- "Groups" and "Shops" tabs are intentionally empty (backend data pending)
+- "Set reminder", "View contact", and "Block user" context menu actions log a console stub; full implementation pending backend
+- Mobile bottom nav "Apps" and "You" tabs are UI-only stubs pending their own feature builds
+
+---
+
+## [2026-04-23] — Theme system: foundation, personal, and business themes
+
+**App Version:** pre-release
+**Prompted By:** User provided the full theme structure and token values for both product modes.
+**Mode Scope:** Global
+**Actions Taken:**
+- Deleted `src/theme/theme.js` (generic placeholder)
+- Created `src/theme/foundation.js` — shared `createFoundationTheme()` factory with typography scale, spacing, shadows, shape, and all MUI component overrides
+- Created `src/theme/personalTheme.js` — Personal brand config (blue primary palette, blue-tinted surfaces/borders)
+- Created `src/theme/businessTheme.js` — Business brand config (deep green primary palette, green-tinted surfaces/borders)
+- Created `src/theme/index.js` — exports `themes` map and `getAppTheme(appType)` selector
+- Updated `src/app/AppProviders.jsx` — replaced hardcoded `theme` import with `getAppTheme(deriveMode())` so the correct brand theme is applied based on the entry URL
+**Files Changed:**
+- `src/theme/theme.js` — deleted
+- `src/theme/foundation.js` — new
+- `src/theme/personalTheme.js` — new
+- `src/theme/businessTheme.js` — new
+- `src/theme/index.js` — new
+- `src/app/AppProviders.jsx` — updated to use `getAppTheme` + `deriveMode()`
+**Docs Updated:**
+- `docs/ai-change-log.md` — this entry
+**Assumptions Made:**
+- Mode is derived from the URL pathname at app mount time (checks `/business` prefix first, then falls back to `?mode` query param from SSO redirect)
+- Theme does not hot-swap during a session — one session = one mode = one theme (per MVP: no live mode switching)
+- `custom` namespace on the MUI theme carries all design tokens (radius, fontWeights, surfaces, borders, status) for use in `sx` props and `styleOverrides`
+**Risks / Follow-ups:**
+- MUI v9 may require `augmentTheme` declaration for TypeScript if the project ever migrates; JS usage of `theme.custom.*` works without it
+- If dark mode support is added later, `createFoundationTheme` will need a `mode` param and matching dark palettes for both Personal and Business
+**Status:** Completed
+
+---
+
 ## [2026-04-23] — Project initialization and scaffolding
 
 **App Version:** pre-release
